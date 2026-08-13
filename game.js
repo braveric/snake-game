@@ -436,6 +436,8 @@
     };
 
     document.addEventListener("keydown", (event) => {
+      // Ignore OS key-repeat: holding Space/P should not flip pause on and off.
+      if (event.repeat) return;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       const direction = KEY_TO_DIRECTION[key];
       if (direction) {
