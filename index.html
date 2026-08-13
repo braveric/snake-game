@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Snake</title>
+    <meta name="description" content="A polished, dependency-free Snake game playable in any modern browser." />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1020'/><rect x='6' y='14' width='14' height='4' rx='2' fill='%2364e39c'/><circle cx='24' cy='16' r='3' fill='%23ff6b6b'/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Snake</h1>
+        <p class="app__tagline">Eat, grow, don't bite yourself.</p>
+      </header>
+
+      <section class="stats" aria-label="Game stats">
+        <div class="stat">
+          <span class="stat__label">Score</span>
+          <span class="stat__value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Best</span>
+          <span class="stat__value" id="best">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Level</span>
+          <span class="stat__value" id="level">1</span>
+        </div>
+      </section>
+
+      <div class="board">
+        <canvas id="board" width="600" height="600" role="img" aria-label="Snake game board"></canvas>
+
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay__card">
+            <p class="overlay__eyebrow" id="overlay-eyebrow">Ready</p>
+            <h2 class="overlay__title" id="overlay-title">Press Space to play</h2>
+            <p class="overlay__text" id="overlay-text">Arrow keys or WASD to steer.</p>
+            <button class="btn" id="overlay-btn" type="button">Start game</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn--ghost" id="toggle-btn" type="button">Play</button>
+        <button class="btn btn--ghost" id="restart-btn" type="button">Restart</button>
+      </div>
+
+      <div class="dpad" aria-label="Touch controls">
+        <button class="dpad__btn dpad__btn--up" data-dir="up" type="button" aria-label="Up">↑</button>
+        <button class="dpad__btn dpad__btn--left" data-dir="left" type="button" aria-label="Left">←</button>
+        <button class="dpad__btn dpad__btn--down" data-dir="down" type="button" aria-label="Down">↓</button>
+        <button class="dpad__btn dpad__btn--right" data-dir="right" type="button" aria-label="Right">→</button>
+      </div>
+
+      <footer class="legend">
+        <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+        <span><kbd>Space</kbd> / <kbd>P</kbd> pause</span>
+        <span><kbd>R</kbd> restart</span>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
