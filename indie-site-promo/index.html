@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #fdfae7;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="120"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="el-01-hook"
+        class="scene"
+        data-composition-id="01-hook"
+        data-composition-src="compositions/frames/01-hook.html"
+        data-start="0"
+        data-duration="8"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-02-benefits"
+        class="scene"
+        data-composition-id="02-benefits"
+        data-composition-src="compositions/frames/02-benefits.html"
+        data-start="8"
+        data-duration="7"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-03-domain"
+        class="scene"
+        data-composition-id="03-domain"
+        data-composition-src="compositions/frames/03-domain.html"
+        data-start="15"
+        data-duration="9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-04-platform"
+        class="scene"
+        data-composition-id="04-platform"
+        data-composition-src="compositions/frames/04-platform.html"
+        data-start="24"
+        data-duration="10"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-05-design-product"
+        class="scene"
+        data-composition-id="05-design-product"
+        data-composition-src="compositions/frames/05-design-product.html"
+        data-start="34"
+        data-duration="11"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-06-payment-shipping"
+        class="scene"
+        data-composition-id="06-payment-shipping"
+        data-composition-src="compositions/frames/06-payment-shipping.html"
+        data-start="45"
+        data-duration="9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-07-tracking"
+        class="scene"
+        data-composition-id="07-tracking"
+        data-composition-src="compositions/frames/07-tracking.html"
+        data-start="54"
+        data-duration="10"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-08-seo-content"
+        class="scene"
+        data-composition-id="08-seo-content"
+        data-composition-src="compositions/frames/08-seo-content.html"
+        data-start="64"
+        data-duration="11"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-09-paid-ads"
+        class="scene"
+        data-composition-id="09-paid-ads"
+        data-composition-src="compositions/frames/09-paid-ads.html"
+        data-start="75"
+        data-duration="12"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-10-email-social"
+        class="scene"
+        data-composition-id="10-email-social"
+        data-composition-src="compositions/frames/10-email-social.html"
+        data-start="87"
+        data-duration="10"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-11-7day-plan"
+        class="scene"
+        data-composition-id="11-7day-plan"
+        data-composition-src="compositions/frames/11-7day-plan.html"
+        data-start="97"
+        data-duration="13"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-12-cta-final"
+        class="scene"
+        data-composition-id="12-cta-final"
+        data-composition-src="compositions/frames/12-cta-final.html"
+        data-start="110"
+        data-duration="10"
+        data-track-index="1"
+      ></div>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>第一步：域名</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      body { margin: 0; background: #fdfae7; font-family: 'Inter', sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(45deg, #fdfae7 0%, rgba(30, 43, 250, 0.06) 100%); }
+      .clip { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .counter { position: absolute; top: 80px; left: 80px; background: rgba(30, 43, 250, 0.08); border: 2px solid #1e2bfa; border-radius: 100px; padding: 16px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; color: #1e2bfa; font-weight: 600; }
+      .title { font-family: 'Space Grotesk', sans-serif; font-size: 88px; font-weight: 700; color: #111111; margin-bottom: 80px; }
+      .domain { font-family: 'Space Grotesk', sans-serif; font-size: 96px; font-weight: 700; color: #1e2bfa; margin: 40px 0; }
+      .criteria { display: flex; gap: 32px; margin-top: 60px; }
+      .pill { background: rgba(30, 43, 250, 0.04); border: 2px solid rgba(30, 43, 250, 0.2); border-radius: 100px; padding: 20px 48px; font-size: 32px; color: #111111; opacity: 0; }
+      .providers { margin-top: 80px; display: flex; gap: 60px; align-items: center; opacity: 0; }
+      .provider { font-size: 28px; color: #9a9a9a; }
+      .time-badge { background: #059669; color: white; border-radius: 100px; padding: 16px 36px; font-size: 28px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="03-domain" data-start="0" data-width="1920" data-height="1080" data-duration="9">
+      <section class="clip" data-start="0" data-duration="9" data-track-index="1">
+        <div id="counter" class="counter">Step 1/4</div>
+        <div id="title" class="title">注册域名</div>
+        <div id="domain" class="domain">yourbrand.com</div>
+        <div class="criteria">
+          <div id="pill1" class="pill">简短</div>
+          <div id="pill2" class="pill">易记</div>
+          <div id="pill3" class="pill">品牌相关</div>
+        </div>
+        <div id="providers" class="providers">
+          <span class="provider">Namecheap</span>
+          <span class="provider">GoDaddy</span>
+          <span class="time-badge">10分钟</span>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#counter", { opacity: 0, x: -30, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.from("#title", { opacity: 0, x: 50, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.from("#domain", { opacity: 0, scale: 0.8, duration: 0.7, ease: "back.out(1.2)" }, 2.0);
+      tl.to("#pill1", { opacity: 1, y: -10, duration: 0.4, ease: "power2.out" }, 3.0);
+      tl.to("#pill2", { opacity: 1, y: -10, duration: 0.4, ease: "power2.out" }, 3.3);
+      tl.to("#pill3", { opacity: 1, y: -10, duration: 0.4, ease: "power2.out" }, 3.6);
+      tl.to("#providers", { opacity: 1, y: -10, duration: 0.6, ease: "power2.out" }, 5.5);
+      window.__timelines["03-domain"] = tl;
+    </script>
+  </body>
+</html>

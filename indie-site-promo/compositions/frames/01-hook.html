@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>为什么独立站</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      
+      body {
+        margin: 0;
+        background: #fdfae7;
+        color: #111111;
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fdfae7 0%, rgba(30, 43, 250, 0.08) 100%);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .split-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        position: relative;
+      }
+      .divider {
+        position: absolute;
+        left: 50%;
+        top: 10%;
+        bottom: 10%;
+        width: 2px;
+        background: rgba(30, 43, 250, 0.4);
+        transform: translateX(-50%);
+      }
+      .left-side, .right-side {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px;
+      }
+      .side-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 56px;
+        font-weight: 600;
+        margin-bottom: 60px;
+        color: #111111;
+      }
+      .badge {
+        background: #fff;
+        border: 2px solid #dc2626;
+        color: #dc2626;
+        padding: 16px 32px;
+        border-radius: 100px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 28px;
+        font-weight: 500;
+        margin: 12px 0;
+        opacity: 0;
+      }
+      .benefit-badge {
+        border-color: #059669;
+        color: #059669;
+      }
+      .right-title {
+        font-size: 72px;
+        font-weight: 700;
+        color: #1e2bfa;
+        position: relative;
+      }
+      .glow {
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(circle, rgba(30, 43, 250, 0.15) 0%, transparent 70%);
+        opacity: 0;
+        z-index: -1;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="01-hook"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="8"
+    >
+      <section id="main-clip" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <div class="split-container">
+          <div id="divider" class="divider"></div>
+          
+          <div class="left-side">
+            <div id="left-title" class="side-title">平台店铺</div>
+            <div id="badge1" class="badge">规则变</div>
+            <div id="badge2" class="badge">佣金涨</div>
+            <div id="badge3" class="badge">竞争激烈</div>
+          </div>
+          
+          <div class="right-side">
+            <div id="right-title" class="right-title">
+              <div class="glow" id="glow"></div>
+              独立站
+            </div>
+            <div id="badge4" class="badge benefit-badge">掌控品牌</div>
+            <div id="badge5" class="badge benefit-badge">掌控数据</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      // Scene 1 (0-2s): Setup
+      tl.from("#divider", { scaleY: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+      tl.from("#left-title", { opacity: 0, y: -30, duration: 0.6, ease: "power3.out" }, 0.5);
+      
+      // Scene 2 (2-5s): Pain points
+      tl.to("#badge1", { opacity: 1, y: -20, duration: 0.5, ease: "back.out(1.2)" }, 2.0);
+      tl.to("#badge2", { opacity: 1, y: -20, duration: 0.5, ease: "back.out(1.2)" }, 2.3);
+      tl.to("#badge3", { opacity: 1, y: -20, duration: 0.5, ease: "back.out(1.2)" }, 2.6);
+      
+      // Scene 3 (5-8s): Solution
+      tl.from("#right-title", { opacity: 0, x: 50, duration: 0.7, ease: "power3.out" }, 5.0);
+      tl.to("#glow", { opacity: 1, duration: 0.8, ease: "power2.out" }, 5.3);
+      tl.to("#badge4", { opacity: 1, y: -15, duration: 0.5, ease: "back.out(1.2)" }, 5.5);
+      tl.to("#badge5", { opacity: 1, y: -15, duration: 0.5, ease: "back.out(1.2)" }, 5.9);
+      
+      window.__timelines["01-hook"] = tl;
+    </script>
+  </body>
+</html>
