@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>独立站的优势</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      
+      body { margin: 0; background: #fdfae7; color: #111111; font-family: 'Inter', sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fdfae7; }
+      .clip { position: absolute; inset: 0; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 40px; padding: 200px; height: 100%; box-sizing: border-box; }
+      .card { background: rgba(30, 43, 250, 0.04); border: 2px solid rgba(30, 43, 250, 0.2); border-radius: 14px; padding: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+      .card-icon { font-size: 64px; margin-bottom: 24px; }
+      .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 600; color: #1e2bfa; margin-bottom: 16px; }
+      .card-text { font-size: 24px; color: #6b6b6b; line-height: 1.5; }
+      .eyebrow { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; color: #1e2bfa; text-transform: uppercase; letter-spacing: 0.08em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="02-benefits" data-start="0" data-width="1920" data-height="1080" data-duration="7">
+      <section class="clip" data-start="0" data-duration="7" data-track-index="1">
+        <div id="eyebrow" class="eyebrow">四大核心优势</div>
+        <div class="grid">
+          <div id="card1" class="card"><div class="card-icon">🎨</div><div class="card-title">品牌掌控</div><div class="card-text">完全掌控形象和体验</div></div>
+          <div id="card2" class="card"><div class="card-icon">📊</div><div class="card-title">客户数据</div><div class="card-text">建立自己的数据库</div></div>
+          <div id="card3" class="card"><div class="card-icon">💰</div><div class="card-title">利润提升</div><div class="card-text">更高的利润率</div></div>
+          <div id="card4" class="card"><div class="card-icon">🏆</div><div class="card-title">资产积累</div><div class="card-text">长期品牌资产</div></div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#eyebrow", { opacity: 0, y: -20, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.to("#card1", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" }, 1.5);
+      tl.to("#card2", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" }, 2.75);
+      tl.to("#card3", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" }, 4.0);
+      tl.to("#card4", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" }, 5.25);
+      window.__timelines["02-benefits"] = tl;
+    </script>
+  </body>
+</html>
