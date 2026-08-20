@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "Noto Sans SC", sans-serif;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1a2a4e 0%, #0d1b3a 100%);
+      }
+      .scene-title {
+        font-size: 72px;
+        font-weight: 900;
+        color: #d4af37;
+        text-align: center;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      }
+      .scene-subtitle {
+        font-size: 56px;
+        font-weight: 700;
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 30px;
+        line-height: 1.4;
+      }
+      .scene-text {
+        font-size: 48px;
+        font-weight: 500;
+        color: #e0e0e0;
+        text-align: center;
+        max-width: 1600px;
+        line-height: 1.6;
+        padding: 0 80px;
+      }
+      .visual-element {
+        width: 800px;
+        height: 450px;
+        background: rgba(255,255,255,0.05);
+        border: 3px solid rgba(212,175,55,0.3);
+        border-radius: 20px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        color: rgba(212,175,55,0.6);
+        font-weight: 700;
+      }
+      .icon-grid {
+        display: flex;
+        gap: 60px;
+        margin-top: 50px;
+      }
+      .icon-item {
+        font-size: 52px;
+        font-weight: 700;
+        color: #d4af37;
+      }
+      .brand-card {
+        background: linear-gradient(135deg, #1a2a4e 0%, #0d1b3a 100%);
+        border: 4px solid #d4af37;
+        padding: 60px 100px;
+        border-radius: 30px;
+        box-shadow: 0 10px 40px rgba(212,175,55,0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1920"
+      data-height="1080"
+    >
+      
+      <!-- 场景1: 0-6s -->
+      <div id="scene1" class="clip scene" data-start="0" data-duration="6" data-track-index="1">
+        <div class="scene-title">Shopify开了店，为什么还是没单？</div>
+        <div class="visual-element">📊 Shopify 后台</div>
+        <div class="scene-text">订单: 0 | 广告支出: ↑↑↑</div>
+        <div class="scene-subtitle" style="margin-top: 60px;">开了店 ≠ 有订单</div>
+      </div>
+      <audio id="audio-scene1" class="clip" data-start="0.5" data-duration="5.2" data-track-index="10" src="assets/audio/scene1.mp3"></audio>
+
+      <!-- 场景2: 6-15s -->
+      <div id="scene2" class="clip scene" data-start="6" data-duration="9" data-track-index="1">
+        <div class="scene-subtitle">不是平台的问题</div>
+        <div class="visual-element">⚠️ 问题堆积</div>
+        <div class="scene-text">页面不专业 · 产品没讲清楚<br>结账摩擦大 · 投放没人盯</div>
+        <div class="icon-grid">
+          <div class="icon-item">页面</div>
+          <div class="icon-item">|</div>
+          <div class="icon-item">产品</div>
+          <div class="icon-item">|</div>
+          <div class="icon-item">结账</div>
+          <div class="icon-item">|</div>
+          <div class="icon-item">投放</div>
+        </div>
+      </div>
+      <audio id="audio-scene2" class="clip" data-start="6.3" data-duration="8.2" data-track-index="10" src="assets/audio/scene2.mp3"></audio>
+
+      <!-- 场景3: 15-27s -->
+      <div id="scene3" class="clip scene" data-start="15" data-duration="12" data-track-index="1">
+        <div class="scene-title" style="font-size: 64px;">码农老郑工作室</div>
+        <div class="scene-subtitle">Shopify 建店 + 1对1 陪跑</div>
+        <div class="visual-element">🎯 全程服务</div>
+        <div class="scene-text">主题定制 · 产品页优化 · 支付物流<br>像素配置 · 测试广告 · 带着你跑通</div>
+        <div class="scene-subtitle" style="margin-top: 60px; font-size: 48px;">建店 + 1V1 陪跑</div>
+      </div>
+      <audio id="audio-scene3" class="clip" data-start="15.5" data-duration="10.9" data-track-index="10" src="assets/audio/scene3.mp3"></audio>
+
+      <!-- 场景4: 27-35s -->
+      <div id="scene4" class="clip scene" data-start="27" data-duration="8" data-track-index="1">
+        <div class="scene-subtitle">目标：不交空店</div>
+        <div class="visual-element">✅ 真实成果</div>
+        <div class="scene-text">测出能卖的产品页<br>接到第一批真实订单</div>
+        <div class="icon-grid" style="margin-top: 60px;">
+          <div class="icon-item">测得动</div>
+          <div class="icon-item">|</div>
+          <div class="icon-item">接得住单</div>
+        </div>
+      </div>
+      <audio id="audio-scene4" class="clip" data-start="27.5" data-duration="6.6" data-track-index="10" src="assets/audio/scene4.mp3"></audio>
+
+      <!-- 场景5: 35-45s -->
+      <div id="scene5" class="clip scene" data-start="35" data-duration="10" data-track-index="1">
+        <div class="scene-text" style="margin-bottom: 80px;">要开 Shopify，或店开了没单</div>
+        <div class="scene-subtitle" style="font-size: 64px; margin-bottom: 80px;">私信约 1对1 诊断</div>
+        <div class="brand-card">
+          <div class="scene-title" style="margin-bottom: 0;">码农老郑工作室</div>
+        </div>
+        <div class="scene-text" style="margin-top: 60px; font-size: 40px; color: #d4af37;">私信咨询</div>
+      </div>
+      <audio id="audio-scene5" class="clip" data-start="35.5" data-duration="5.3" data-track-index="10" src="assets/audio/scene5.mp3"></audio>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      // 场景1动画 (0-6s)
+      tl.from("#scene1 .scene-title", { opacity: 0, y: -50, duration: 0.8 }, 0);
+      tl.from("#scene1 .visual-element", { opacity: 0, scale: 0.8, duration: 0.6 }, 0.4);
+      tl.from("#scene1 .scene-text", { opacity: 0, duration: 0.5 }, 0.8);
+      tl.from("#scene1 .scene-subtitle", { opacity: 0, scale: 1.1, duration: 0.6 }, 1.2);
+
+      // 场景2动画 (6-15s)
+      tl.from("#scene2 .scene-subtitle", { opacity: 0, y: -30, duration: 0.6 }, 6);
+      tl.from("#scene2 .visual-element", { opacity: 0, scale: 0.8, duration: 0.6 }, 6.4);
+      tl.from("#scene2 .scene-text", { opacity: 0, duration: 0.6 }, 6.8);
+      tl.from("#scene2 .icon-grid .icon-item", { opacity: 0, y: 20, duration: 0.4, stagger: 0.1 }, 7.2);
+
+      // 场景3动画 (15-27s)
+      tl.from("#scene3 .scene-title", { opacity: 0, scale: 0.9, duration: 0.8 }, 15);
+      tl.from("#scene3 .scene-subtitle", { opacity: 0, y: -20, duration: 0.6 }, 15.6);
+      tl.from("#scene3 .visual-element", { opacity: 0, scale: 0.8, duration: 0.6 }, 16);
+      tl.from("#scene3 .scene-text", { opacity: 0, duration: 0.6 }, 16.4);
+
+      // 场景4动画 (27-35s)
+      tl.from("#scene4 .scene-subtitle", { opacity: 0, y: -30, duration: 0.6 }, 27);
+      tl.from("#scene4 .visual-element", { opacity: 0, scale: 0.8, duration: 0.6 }, 27.4);
+      tl.from("#scene4 .scene-text", { opacity: 0, duration: 0.6 }, 27.8);
+      tl.from("#scene4 .icon-grid .icon-item", { opacity: 0, scale: 0.9, duration: 0.4, stagger: 0.15 }, 28.2);
+
+      // 场景5动画 (35-45s)
+      tl.from("#scene5 .scene-text:first-child", { opacity: 0, y: -20, duration: 0.6 }, 35);
+      tl.from("#scene5 .scene-subtitle", { opacity: 0, scale: 1.1, duration: 0.7 }, 35.5);
+      tl.from("#scene5 .brand-card", { opacity: 0, scale: 0.9, duration: 0.8 }, 36.2);
+      tl.from("#scene5 .scene-text:last-child", { opacity: 0, duration: 0.5 }, 37);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
