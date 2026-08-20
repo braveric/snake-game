@@ -373,18 +373,54 @@
           <div class="glow" style="bottom: 25%; right: 25%; background: #2EC4B6;"></div>
         </div>
         <div class="content">
-          <div class="logo-text" id="logo">SiteForge</div>
-          <div class="subtitle" id="tagline">助力品牌，数字时代脱颖而出</div>
-          <p id="cta" style="margin-top: 60px; font-size: 40px; font-weight: 700;">立即联系我们，开启独立站之旅</p>
+      <div class="logo-text" id="logo">码农老郑工作室</div>
+      <div class="subtitle" id="tagline">助力品牌，数字时代脱颖而出</div>
+      <p id="cta" style="margin-top: 60px; font-size: 40px; font-weight: 700;">立即联系我们，开启独立站之旅</p>
         </div>
       </section>
 
-      <!-- 旁白音频 -->
+      <!-- 旁白音频 - 按场景分别放置 -->
       <audio
-        id="narration"
-        src="assets/audio/narration-full.mp3"
+        id="narration-scene1"
+        src="assets/audio/scene1.mp3"
         data-start="0"
-        data-duration="71.28"
+        data-duration="19.68"
+        data-volume="1.0"
+        data-track-index="10"
+      ></audio>
+      
+      <audio
+        id="narration-scene2"
+        src="assets/audio/scene2.mp3"
+        data-start="24"
+        data-duration="23.54"
+        data-volume="1.0"
+        data-track-index="10"
+      ></audio>
+      
+      <audio
+        id="narration-scene3"
+        src="assets/audio/scene3.mp3"
+        data-start="54"
+        data-duration="29.11"
+        data-volume="1.0"
+        data-track-index="10"
+      ></audio>
+      
+      <audio
+        id="narration-scene4"
+        src="assets/audio/scene4.mp3"
+        data-start="84"
+        data-duration="21.50"
+        data-volume="1.0"
+        data-track-index="10"
+      ></audio>
+      
+      <audio
+        id="narration-scene5"
+        src="assets/audio/scene5.mp3"
+        data-start="108"
+        data-duration="11.47"
         data-volume="1.0"
         data-track-index="10"
       ></audio>
@@ -496,24 +532,37 @@
         ease: "power2.out" 
       }, 110.5);
 
-      // 字幕动画（同步旁白）
+      // 字幕动画（同步实际旁白时间轴）
       const subtitles = [
-        { start: 0, end: 8, text: "您是否被电商平台的高额佣金和激烈竞争所困扰？" },
-        { start: 8, end: 16, text: "是时候拥有自己的独立站了" },
-        { start: 16, end: 24, text: "建立独立品牌，掌控客户数据，享受更高的利润空间" },
-        { start: 24, end: 32, text: "我们提供全方位的独立站搭建服务" },
-        { start: 32, end: 40, text: "从域名注册到网站设计，从建站到商品管理" },
-        { start: 40, end: 48, text: "从支付集成到物流对接" },
-        { start: 48, end: 54, text: "我们处理所有技术细节，让您专注于业务增长" },
-        { start: 54, end: 62, text: "建站只是开始" },
-        { start: 62, end: 70, text: "我们的推广团队为您提供托管式营销服务" },
-        { start: 70, end: 78, text: "像素追踪、SEO、广告投放、邮件营销" },
-        { start: 78, end: 84, text: "全程陪伴，确保您的独立站获得真实流量和订单" },
-        { start: 84, end: 92, text: "为什么选择我们？" },
-        { start: 92, end: 100, text: "经验丰富的专业团队，成熟的项目流程" },
-        { start: 100, end: 108, text: "完整的项目交付和持续的技术支持" },
-        { start: 108, end: 115, text: "准备好开启您的独立站之旅了吗？" },
-        { start: 115, end: 120, text: "立即联系我们，让品牌在数字时代脱颖而出" }
+        // 场景1 (0-19.68s)
+        { start: 0, end: 6, text: "在当今的电商环境中" },
+        { start: 6, end: 12, text: "您是否深受平台高额佣金、激烈竞争的困扰？" },
+        { start: 12, end: 16, text: "是时候做出改变了" },
+        { start: 16, end: 19.68, text: "建立自己的独立站" },
+        
+        // 场景2 (24-47.54s)
+        { start: 24, end: 30, text: "码农老郑工作室提供端到端的独立站建设解决方案" },
+        { start: 30, end: 36, text: "域名注册、品牌设计、网站搭建" },
+        { start: 36, end: 42, text: "商品管理、支付集成、物流对接" },
+        { start: 42, end: 47.54, text: "让您专注于业务拓展" },
+        
+        // 场景3 (54-83.11s)
+        { start: 54, end: 60, text: "建站只是第一步" },
+        { start: 60, end: 66, text: "码农老郑工作室提供全托管式推广服务" },
+        { start: 66, end: 72, text: "数据追踪、SEO优化、广告投放" },
+        { start: 72, end: 78, text: "邮件营销、内容营销" },
+        { start: 78, end: 83.11, text: "确保预算产生实际流量和转化" },
+        
+        // 场景4 (84-105.5s)
+        { start: 84, end: 90, text: "为什么选择码农老郑工作室？" },
+        { start: 90, end: 96, text: "五年以上运营经验，服务上百家企业客户" },
+        { start: 96, end: 102, text: "从需求分析到网站上线，流程成熟透明" },
+        { start: 102, end: 105.5, text: "您的成功，就是我们的成功" },
+        
+        // 场景5 (108-119.47s)
+        { start: 108, end: 112, text: "准备好开启您的独立站之旅了吗？" },
+        { start: 112, end: 116, text: "立即联系码农老郑工作室" },
+        { start: 116, end: 119.47, text: "让品牌在数字时代脱颖而出" }
       ];
 
       subtitles.forEach(sub => {
