@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress 1对1陪跑 - 码农老郑工作室</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #14213D;
+      color: #E5E5E5;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .scene {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+    }
+
+    /* Background decoratives */
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+    }
+
+    .glow-1 {
+      width: 800px;
+      height: 800px;
+      background: #FCA311;
+      top: -200px;
+      right: -200px;
+    }
+
+    .glow-2 {
+      width: 600px;
+      height: 600px;
+      background: #0B4F6C;
+      bottom: -150px;
+      left: -150px;
+    }
+
+    /* Typography */
+    .title {
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: 90px;
+      line-height: 1.2;
+      text-align: center;
+      color: #FFFFFF;
+      max-width: 1600px;
+      margin-bottom: 40px;
+      text-shadow: 0 4px 20px rgba(252, 163, 17, 0.3);
+    }
+
+    .subtitle {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 42px;
+      line-height: 1.6;
+      text-align: center;
+      color: #E5E5E5;
+      max-width: 1400px;
+      letter-spacing: 0.02em;
+    }
+
+    .highlight {
+      color: #FCA311;
+      font-weight: 700;
+    }
+
+    /* Visual elements */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+      margin-top: 60px;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-box {
+      width: 180px;
+      height: 180px;
+      background: rgba(252, 163, 17, 0.1);
+      border: 3px solid #FCA311;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .icon-label {
+      font-size: 32px;
+      font-weight: 700;
+      color: #FCA311;
+    }
+
+    /* Problem indicators */
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 60px;
+    }
+
+    .problem-item {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 30px 40px;
+      background: rgba(252, 163, 17, 0.05);
+      border-left: 6px solid #FCA311;
+      border-radius: 10px;
+    }
+
+    .problem-icon {
+      font-size: 60px;
+      flex-shrink: 0;
+    }
+
+    .problem-text {
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* Solution features */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      margin-top: 60px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .feature-card {
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(252, 163, 17, 0.08), rgba(11, 79, 108, 0.08));
+      border: 2px solid rgba(252, 163, 17, 0.3);
+      border-radius: 15px;
+    }
+
+    .feature-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: #FCA311;
+      margin-bottom: 15px;
+    }
+
+    .feature-desc {
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #E5E5E5;
+    }
+
+    /* End card */
+    .end-card {
+      text-align: center;
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: 110px;
+      color: #FCA311;
+      margin-bottom: 40px;
+      text-shadow: 0 6px 30px rgba(252, 163, 17, 0.5);
+    }
+
+    .cta-text {
+      font-size: 52px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 40px;
+      font-weight: 400;
+      color: #E5E5E5;
+    }
+
+    /* Decorative lines */
+    .deco-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FCA311, transparent);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .line-1 {
+      width: 800px;
+      top: 20%;
+      left: -200px;
+      transform: rotate(-15deg);
+    }
+
+    .line-2 {
+      width: 600px;
+      bottom: 30%;
+      right: -150px;
+      transform: rotate(15deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Root composition wrapper -->
+  <div data-composition-id="wp-coaching-promo" data-start="0" data-width="1920" data-height="1080" data-duration="45" style="position: relative; width: 1920px; height: 1080px; overflow: hidden;">
+    <!-- Background decoratives -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="deco-line line-1"></div>
+    <div class="deco-line line-2"></div>
+
+  <!-- Scene 0: 0-6.5s - 网站交了但不会用 -->
+  <div class="scene clip" id="scene0" data-start="0" data-duration="6.5">
+    <div class="title">交了网站 ≠ 会获客</div>
+    <div class="subtitle">
+      网站交了，账号也给了。<br>
+      可你<span class="highlight">不会改、不会上产品，更不会推</span>。
+    </div>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <div class="icon-box">📄</div>
+        <div class="icon-label">交付文档</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-box">🔑</div>
+        <div class="icon-label">后台账号</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-box">❓</div>
+        <div class="icon-label">不会改</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-box">😕</div>
+        <div class="icon-label">不会推</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 1: 6.5-15.5s - 问题分析 -->
+  <div class="scene clip" id="scene1" data-start="6.5" data-duration="9">
+    <div class="title">结构｜速度｜内容｜询盘</div>
+    <div class="subtitle">
+      问题不在 WordPress。
+    </div>
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-icon">🔧</div>
+        <div class="problem-text">结构乱、速度慢</div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📝</div>
+        <div class="problem-text">没人带你做内容</div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📧</div>
+        <div class="problem-text">没人带你做询盘</div>
+      </div>
+    </div>
+    <div class="subtitle" style="margin-top: 60px;">
+      站点就会<span class="highlight">停在那里</span>。
+    </div>
+  </div>
+
+  <!-- Scene 2: 15.5-26.5s - 解决方案 -->
+  <div class="scene clip" id="scene2" data-start="15.5" data-duration="11">
+    <div class="title">建站 + 1V1 陪跑</div>
+    <div class="subtitle" style="margin-bottom: 50px;">
+      <span class="highlight">码农老郑工作室</span>做 WordPress 建站，并 1 对 1 陪跑。
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-title">📐 栏目 + 视觉</div>
+        <div class="feature-desc">信息架构清晰，视觉专业</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">⚡ 速度优化</div>
+        <div class="feature-desc">快速加载，流畅体验</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">📦 会上产品</div>
+        <div class="feature-desc">教你自己管理产品页</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">✉️ 会收询盘</div>
+        <div class="feature-desc">表单设置，询盘通知</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 3: 26.5-34s - 陪跑承诺 -->
+  <div class="scene clip" id="scene3" data-start="26.5" data-duration="7.5">
+    <div class="title">会用、会改、会出询盘</div>
+    <div class="subtitle" style="margin-bottom: 50px;">
+      我们<span class="highlight">不丢下</span>一套不会用的后台。
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-title">🛍️ 第一轮产品</div>
+        <div class="feature-desc">手把手教你上架产品</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">📄 第一波内容</div>
+        <div class="feature-desc">陪你完成初始内容</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">📨 第一批询盘</div>
+        <div class="feature-desc">确保询盘真实到达</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">🔍 SEO基础</div>
+        <div class="feature-desc">关键词、索引设置</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 4: 34-45s - CTA + End card -->
+  <div class="scene clip" id="scene4" data-start="34" data-duration="11">
+    <div class="end-card">
+      <div class="title" style="margin-bottom: 50px;">
+        私信咨询｜码农老郑工作室
+      </div>
+      <div class="subtitle" style="margin-bottom: 80px;">
+        要做能自己<span class="highlight">掌控</span>的 WordPress 独立站
+      </div>
+      <div class="brand-name">码农老郑工作室</div>
+      <div class="cta-text">约 1 对 1 诊断</div>
+      <div class="contact-info">私信我们获取专业建议</div>
+    </div>
+  </div>
+
+    <!-- Audio tracks -->
+    <audio id="audio-scene0" class="clip" data-start="0" data-duration="5.88" data-track-index="0" src="public/audio/scene0.mp3"></audio>
+    <audio id="audio-scene1" class="clip" data-start="6.5" data-duration="8.33" data-track-index="0" src="public/audio/scene1.mp3"></audio>
+    <audio id="audio-scene2" class="clip" data-start="15.5" data-duration="10.42" data-track-index="0" src="public/audio/scene2.mp3"></audio>
+    <audio id="audio-scene3" class="clip" data-start="26.5" data-duration="6.84" data-track-index="0" src="public/audio/scene3.mp3"></audio>
+    <audio id="audio-scene4" class="clip" data-start="34" data-duration="5.86" data-track-index="0" src="public/audio/scene4.mp3"></audio>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Create paused timeline
+    const tl = gsap.timeline({ paused: true });
+    
+    // Register timeline
+    window.__timelines = window.__timelines || {};
+    window.__timelines["wp-coaching-promo"] = tl;
+
+    // Set initial states outside timeline
+    gsap.set("#scene0 .title", { opacity: 0, y: -60 });
+    gsap.set("#scene0 .subtitle", { opacity: 0, y: 40 });
+    gsap.set("#scene0 .icon-item", { opacity: 0, scale: 0.6 });
+    gsap.set("#scene1 .title", { opacity: 0, scale: 0.8 });
+    gsap.set("#scene1 .subtitle", { opacity: 0, y: 30 });
+    gsap.set("#scene1 .problem-item", { opacity: 0, x: -100 });
+    gsap.set("#scene2 .title", { opacity: 0, y: -50 });
+    gsap.set("#scene2 .subtitle", { opacity: 0 });
+    gsap.set("#scene2 .feature-card", { opacity: 0, scale: 0.8, rotation: -5 });
+    gsap.set("#scene3 .title", { opacity: 0, scale: 0.9 });
+    gsap.set("#scene3 .subtitle", { opacity: 0, y: 30 });
+    gsap.set("#scene3 .feature-card", { opacity: 0, y: 60 });
+    gsap.set("#scene4 .title", { opacity: 0, y: -40 });
+    gsap.set("#scene4 .subtitle", { opacity: 0 });
+    gsap.set("#scene4 .brand-name", { opacity: 0, scale: 0.7 });
+    gsap.set("#scene4 .cta-text", { opacity: 0, y: 30 });
+    gsap.set("#scene4 .contact-info", { opacity: 0 });
+
+    // Scene 0: 0-6.5s
+    tl.to("#scene0 .title", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+    tl.to("#scene0 .subtitle", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+    tl.to("#scene0 .icon-item", { 
+      opacity: 1, 
+      scale: 1, 
+      duration: 0.6, 
+      stagger: 0.15,
+      ease: "back.out(1.7)" 
+    }, 1.2);
+    
+    tl.to("#scene0 .title, #scene0 .subtitle, #scene0 .icon-item", { 
+      opacity: 0, 
+      duration: 0.4,
+      ease: "power2.in"
+    }, 6);
+
+    // Scene 1: 6.5-15.5s
+    tl.to("#scene1 .title", { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 6.7);
+    tl.to("#scene1 .subtitle", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.2);
+    tl.to("#scene1 .problem-item", { 
+      opacity: 1, 
+      x: 0, 
+      duration: 0.7, 
+      stagger: 0.2,
+      ease: "power3.out" 
+    }, 8);
+    
+    tl.to("#scene1 .subtitle:last-child", { opacity: 1, duration: 0.6 }, 12);
+    
+    tl.to("#scene1 > *", { 
+      opacity: 0, 
+      duration: 0.4,
+      ease: "power2.in"
+    }, 15);
+
+    // Scene 2: 15.5-26.5s
+    tl.to("#scene2 .title", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 15.7);
+    tl.to("#scene2 .subtitle", { opacity: 1, duration: 0.6, ease: "power2.out" }, 16.3);
+    tl.to("#scene2 .feature-card", { 
+      opacity: 1, 
+      scale: 1,
+      rotation: 0,
+      duration: 0.7, 
+      stagger: 0.15,
+      ease: "back.out(1.4)" 
+    }, 17);
+    
+    tl.to("#scene2 > *", { 
+      opacity: 0, 
+      duration: 0.4,
+      ease: "power2.in"
+    }, 26);
+
+    // Scene 3: 26.5-34s
+    tl.to("#scene3 .title", { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 26.7);
+    tl.to("#scene3 .subtitle", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 27.2);
+    tl.to("#scene3 .feature-card", { 
+      opacity: 1, 
+      y: 0, 
+      duration: 0.7, 
+      stagger: 0.12,
+      ease: "power3.out" 
+    }, 28);
+    
+    tl.to("#scene3 > *", { 
+      opacity: 0, 
+      duration: 0.4,
+      ease: "power2.in"
+    }, 33.5);
+
+    // Scene 4: 34-45s (End card)
+    tl.to("#scene4 .title", { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 34.2);
+    tl.to("#scene4 .subtitle", { opacity: 1, duration: 0.6, ease: "power2.out" }, 34.8);
+    tl.to("#scene4 .brand-name", { 
+      opacity: 1, 
+      scale: 1, 
+      duration: 1,
+      ease: "elastic.out(1, 0.5)" 
+    }, 37);
+    tl.to("#scene4 .cta-text", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 38.5);
+    tl.to("#scene4 .contact-info", { opacity: 1, duration: 0.5, ease: "power2.out" }, 39.2);
+
+    // Ambient animations for background elements (finite repeat count)
+    const totalDuration = 45;
+    gsap.to(".glow-1", {
+      scale: 1.1,
+      duration: 4,
+      repeat: Math.max(0, Math.floor(totalDuration / 4) - 1),
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+    
+    gsap.to(".glow-2", {
+      scale: 1.15,
+      duration: 5,
+      repeat: Math.max(0, Math.floor(totalDuration / 5) - 1),
+      yoyo: true,
+      ease: "sine.inOut",
+      delay: 1
+    });
+
+    gsap.to(".line-1", {
+      x: 100,
+      duration: 8,
+      repeat: Math.max(0, Math.floor(totalDuration / 8) - 1),
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    gsap.to(".line-2", {
+      x: -100,
+      duration: 7,
+      repeat: Math.max(0, Math.floor(totalDuration / 7) - 1),
+      yoyo: true,
+      ease: "sine.inOut",
+      delay: 0.5
+    });
+  </script>
+</body>
+</html>
