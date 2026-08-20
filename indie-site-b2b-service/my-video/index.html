@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>B2B独立站建设与推广服务</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Montserrat:wght@700;900&display=swap');
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        margin: 0;
+        background: #0D1B2A;
+        color: #E0E1DD;
+        font-family: 'Noto Sans SC', sans-serif;
+        overflow: hidden;
+      }
+      
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0D1B2A 0%, #1B263B 50%, #0D1B2A 100%);
+      }
+      
+      .clip {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 120px;
+      }
+      
+      .scene-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      
+      .glow {
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        filter: blur(150px);
+        opacity: 0.15;
+      }
+      
+      .content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        max-width: 1600px;
+      }
+      
+      h1 {
+        font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+        font-weight: 900;
+        font-size: 96px;
+        line-height: 1.2;
+        color: #FFFFFF;
+        margin-bottom: 40px;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      }
+      
+      h2 {
+        font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+        font-weight: 700;
+        font-size: 72px;
+        line-height: 1.3;
+        color: #FFFFFF;
+        margin-bottom: 50px;
+      }
+      
+      p {
+        font-size: 36px;
+        line-height: 1.8;
+        color: #E0E1DD;
+        margin-bottom: 30px;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .accent {
+        color: #FFD60A;
+      }
+      
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 60px;
+        margin-top: 80px;
+        max-width: 1400px;
+      }
+      
+      .icon-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 214, 10, 0.2);
+        border-radius: 20px;
+        padding: 50px 40px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+      }
+      
+      .icon-emoji {
+        font-size: 80px;
+        margin-bottom: 25px;
+        display: block;
+      }
+      
+      .icon-text {
+        font-size: 28px;
+        color: #E0E1DD;
+        font-weight: 400;
+      }
+      
+      .logo-text {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 120px;
+        color: #FFD60A;
+        text-shadow: 0 0 40px rgba(255, 214, 10, 0.5);
+        margin-bottom: 40px;
+      }
+      
+      .subtitle {
+        font-size: 42px;
+        color: #FFFFFF;
+        font-weight: 400;
+      }
+      
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-top: 60px;
+        max-width: 1500px;
+      }
+      
+      .comparison-item {
+        padding: 60px;
+        border-radius: 24px;
+        text-align: center;
+      }
+      
+      .comparison-bad {
+        background: rgba(227, 29, 54, 0.15);
+        border: 3px solid rgba(227, 29, 54, 0.4);
+      }
+      
+      .comparison-good {
+        background: rgba(46, 196, 182, 0.15);
+        border: 3px solid rgba(46, 196, 182, 0.4);
+      }
+      
+      .comparison-title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+      
+      .comparison-text {
+        font-size: 32px;
+        line-height: 1.6;
+      }
+      
+      .timeline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 80px;
+        padding: 0 100px;
+      }
+      
+      .timeline-item {
+        text-align: center;
+        position: relative;
+      }
+      
+      .timeline-number {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FFD60A, #FFC300);
+        color: #0D1B2A;
+        font-weight: 900;
+        font-size: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+      }
+      
+      .timeline-text {
+        font-size: 28px;
+        color: #E0E1DD;
+        max-width: 250px;
+      }
+      
+      .subtitle-wrapper {
+        position: absolute;
+        bottom: 100px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 100;
+      }
+      
+      .subtitle-text {
+        display: inline-block;
+        background: rgba(13, 27, 42, 0.95);
+        color: #FFFFFF;
+        font-size: 42px;
+        padding: 25px 60px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 214, 10, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="120"
+    >
+      <!-- 场景1: 开场引入 (0-24s) -->
+      <section id="scene1" class="clip" data-start="0" data-duration="24" data-track-index="1">
+        <div class="scene-bg">
+          <div class="glow" style="top: 10%; left: 20%; background: #E71D36;"></div>
+          <div class="glow" style="bottom: 10%; right: 20%; background: #FFD60A;"></div>
+        </div>
+        <div class="content">
+          <h1 id="scene1-title">摆脱平台依赖<br/>拥抱独立站时代</h1>
+          <div class="comparison">
+            <div class="comparison-item comparison-bad">
+              <div class="comparison-title">❌ 电商平台</div>
+              <div class="comparison-text">高额佣金<br/>激烈竞争<br/>无法掌控数据</div>
+            </div>
+            <div class="comparison-item comparison-good">
+              <div class="comparison-title">✅ 独立站</div>
+              <div class="comparison-text">品牌自主<br/>数据掌控<br/>高利润空间</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景2: 建站服务 (24-54s) -->
+      <section id="scene2" class="clip" data-start="24" data-duration="30" data-track-index="1">
+        <div class="scene-bg">
+          <div class="glow" style="top: 30%; left: 15%; background: #003566;"></div>
+          <div class="glow" style="bottom: 20%; right: 25%; background: #2EC4B6;"></div>
+        </div>
+        <div class="content">
+          <h2 id="scene2-title">全方位建站服务</h2>
+          <div class="icon-grid">
+            <div class="icon-item" id="icon1">
+              <span class="icon-emoji">🌐</span>
+              <div class="icon-text">域名<br/>& 设计</div>
+            </div>
+            <div class="icon-item" id="icon2">
+              <span class="icon-emoji">🛠️</span>
+              <div class="icon-text">Shopify<br/>建站</div>
+            </div>
+            <div class="icon-item" id="icon3">
+              <span class="icon-emoji">📦</span>
+              <div class="icon-text">商品<br/>管理</div>
+            </div>
+            <div class="icon-item" id="icon4">
+              <span class="icon-emoji">💳</span>
+              <div class="icon-text">支付<br/>网关</div>
+            </div>
+            <div class="icon-item" id="icon5">
+              <span class="icon-emoji">🚚</span>
+              <div class="icon-text">物流<br/>对接</div>
+            </div>
+            <div class="icon-item" id="icon6">
+              <span class="icon-emoji">🎯</span>
+              <div class="icon-text">技术<br/>支持</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景3: 推广服务 (54-84s) -->
+      <section id="scene3" class="clip" data-start="54" data-duration="30" data-track-index="1">
+        <div class="scene-bg">
+          <div class="glow" style="top: 15%; right: 20%; background: #FF9F1C;"></div>
+          <div class="glow" style="bottom: 25%; left: 15%; background: #415A77;"></div>
+        </div>
+        <div class="content">
+          <h2 id="scene3-title">托管式推广服务</h2>
+          <div class="icon-grid">
+            <div class="icon-item" id="promo-icon1">
+              <span class="icon-emoji">📊</span>
+              <div class="icon-text">数据<br/>分析</div>
+            </div>
+            <div class="icon-item" id="promo-icon2">
+              <span class="icon-emoji">🔍</span>
+              <div class="icon-text">SEO<br/>优化</div>
+            </div>
+            <div class="icon-item" id="promo-icon3">
+              <span class="icon-emoji">📱</span>
+              <div class="icon-text">社交<br/>广告</div>
+            </div>
+            <div class="icon-item" id="promo-icon4">
+              <span class="icon-emoji">✉️</span>
+              <div class="icon-text">邮件<br/>营销</div>
+            </div>
+            <div class="icon-item" id="promo-icon5">
+              <span class="icon-emoji">📝</span>
+              <div class="icon-text">内容<br/>营销</div>
+            </div>
+            <div class="icon-item" id="promo-icon6">
+              <span class="icon-emoji">📈</span>
+              <div class="icon-text">流量<br/>增长</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景4: 我们的优势 (84-108s) -->
+      <section id="scene4" class="clip" data-start="84" data-duration="24" data-track-index="1">
+        <div class="scene-bg">
+          <div class="glow" style="top: 20%; left: 30%; background: #FFD60A;"></div>
+          <div class="glow" style="bottom: 15%; right: 30%; background: #778DA9;"></div>
+        </div>
+        <div class="content">
+          <h2 id="scene4-title">为什么选择我们？</h2>
+          <div class="timeline">
+            <div class="timeline-item" id="step1">
+              <div class="timeline-number">1</div>
+              <div class="timeline-text">需求<br/>分析</div>
+            </div>
+            <div class="timeline-item" id="step2">
+              <div class="timeline-number">2</div>
+              <div class="timeline-text">网站<br/>搭建</div>
+            </div>
+            <div class="timeline-item" id="step3">
+              <div class="timeline-number">3</div>
+              <div class="timeline-text">内容<br/>上线</div>
+            </div>
+            <div class="timeline-item" id="step4">
+              <div class="timeline-number">4</div>
+              <div class="timeline-text">推广<br/>优化</div>
+            </div>
+            <div class="timeline-item" id="step5">
+              <div class="timeline-number">5</div>
+              <div class="timeline-text">持续<br/>支持</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景5: CTA (108-120s) -->
+      <section id="scene5" class="clip" data-start="108" data-duration="12" data-track-index="1">
+        <div class="scene-bg">
+          <div class="glow" style="top: 25%; left: 25%; background: #FFD60A;"></div>
+          <div class="glow" style="bottom: 25%; right: 25%; background: #2EC4B6;"></div>
+        </div>
+        <div class="content">
+          <div class="logo-text" id="logo">SiteForge</div>
+          <div class="subtitle" id="tagline">助力品牌，数字时代脱颖而出</div>
+          <p id="cta" style="margin-top: 60px; font-size: 40px; font-weight: 700;">立即联系我们，开启独立站之旅</p>
+        </div>
+      </section>
+
+      <!-- 旁白音频 -->
+      <audio
+        id="narration"
+        src="assets/audio/narration-full.mp3"
+        data-start="0"
+        data-duration="71.28"
+        data-volume="1.0"
+        data-track-index="10"
+      ></audio>
+
+      <!-- 字幕层 -->
+      <div class="subtitle-wrapper" id="subtitle-container">
+        <div class="subtitle-text" id="subtitle"></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // 场景1动画 (0-24s)
+      tl.from("#scene1-title", { 
+        y: 100, 
+        opacity: 0, 
+        duration: 1, 
+        ease: "power3.out" 
+      }, 0.5);
+      
+      tl.from(".comparison-bad", { 
+        x: -100, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power2.out" 
+      }, 2);
+      
+      tl.from(".comparison-good", { 
+        x: 100, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power2.out" 
+      }, 2.2);
+
+      // 场景2动画 (24-54s)
+      tl.from("#scene2-title", { 
+        scale: 0.8, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "back.out(1.7)" 
+      }, 24.5);
+      
+      // 图标逐个出现
+      ["#icon1", "#icon2", "#icon3", "#icon4", "#icon5", "#icon6"].forEach((id, i) => {
+        tl.from(id, { 
+          scale: 0, 
+          opacity: 0, 
+          duration: 0.5, 
+          ease: "back.out(2)" 
+        }, 26 + i * 0.2);
+      });
+
+      // 场景3动画 (54-84s)
+      tl.from("#scene3-title", { 
+        y: -80, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power3.out" 
+      }, 54.5);
+      
+      ["#promo-icon1", "#promo-icon2", "#promo-icon3", "#promo-icon4", "#promo-icon5", "#promo-icon6"].forEach((id, i) => {
+        tl.from(id, { 
+          scale: 0, 
+          rotationY: 180, 
+          opacity: 0, 
+          duration: 0.6, 
+          ease: "back.out(1.7)" 
+        }, 56 + i * 0.2);
+      });
+
+      // 场景4动画 (84-108s)
+      tl.from("#scene4-title", { 
+        y: 100, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power3.out" 
+      }, 84.5);
+      
+      ["#step1", "#step2", "#step3", "#step4", "#step5"].forEach((id, i) => {
+        tl.from(id, { 
+          scale: 0, 
+          opacity: 0, 
+          duration: 0.6, 
+          ease: "elastic.out(1, 0.5)" 
+        }, 86 + i * 0.3);
+      });
+
+      // 场景5动画 (108-120s)
+      tl.from("#logo", { 
+        scale: 0.5, 
+        opacity: 0, 
+        duration: 1, 
+        ease: "power3.out" 
+      }, 108.5);
+      
+      tl.from("#tagline", { 
+        y: 50, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power2.out" 
+      }, 109.5);
+      
+      tl.from("#cta", { 
+        scale: 0.9, 
+        opacity: 0, 
+        duration: 0.8, 
+        ease: "power2.out" 
+      }, 110.5);
+
+      // 字幕动画（同步旁白）
+      const subtitles = [
+        { start: 0, end: 8, text: "您是否被电商平台的高额佣金和激烈竞争所困扰？" },
+        { start: 8, end: 16, text: "是时候拥有自己的独立站了" },
+        { start: 16, end: 24, text: "建立独立品牌，掌控客户数据，享受更高的利润空间" },
+        { start: 24, end: 32, text: "我们提供全方位的独立站搭建服务" },
+        { start: 32, end: 40, text: "从域名注册到网站设计，从建站到商品管理" },
+        { start: 40, end: 48, text: "从支付集成到物流对接" },
+        { start: 48, end: 54, text: "我们处理所有技术细节，让您专注于业务增长" },
+        { start: 54, end: 62, text: "建站只是开始" },
+        { start: 62, end: 70, text: "我们的推广团队为您提供托管式营销服务" },
+        { start: 70, end: 78, text: "像素追踪、SEO、广告投放、邮件营销" },
+        { start: 78, end: 84, text: "全程陪伴，确保您的独立站获得真实流量和订单" },
+        { start: 84, end: 92, text: "为什么选择我们？" },
+        { start: 92, end: 100, text: "经验丰富的专业团队，成熟的项目流程" },
+        { start: 100, end: 108, text: "完整的项目交付和持续的技术支持" },
+        { start: 108, end: 115, text: "准备好开启您的独立站之旅了吗？" },
+        { start: 115, end: 120, text: "立即联系我们，让品牌在数字时代脱颖而出" }
+      ];
+
+      subtitles.forEach(sub => {
+        tl.to("#subtitle", {
+          duration: 0,
+          innerHTML: sub.text,
+          ease: "none"
+        }, sub.start);
+        
+        tl.from("#subtitle", {
+          opacity: 0,
+          y: 20,
+          duration: 0.3,
+          ease: "power2.out"
+        }, sub.start);
+        
+        tl.to("#subtitle", {
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.in"
+        }, sub.end - 0.3);
+      });
+
+      // 背景光晕呼吸动画
+      tl.to(".glow", {
+        scale: 1.2,
+        opacity: 0.25,
+        duration: 3,
+        ease: "sine.inOut",
+        repeat: 39,
+        yoyo: true
+      }, 0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
