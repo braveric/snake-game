@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>B2B外贸独立站推广视频 - 码农老郑工作室</title>
+    
+    <!-- Google Fonts with Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0e27;
+      }
+      
+      body {
+        font-family: 'Noto Sans SC', sans-serif;
+        color: white;
+      }
+      
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      
+      .clip {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      
+      /* Shared Gradient Background */
+      .gradient-bg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1429 100%);
+      }
+      
+      .gradient-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
+                    radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+      }
+      
+      .grid-pattern {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      
+      /* Glass Card Effect */
+      .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+      
+      /* Glow Effect */
+      .glow {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5),
+                    0 0 40px rgba(139, 92, 246, 0.3);
+      }
+      
+      /* Typography */
+      .display-text {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      
+      .title-text {
+        font-size: 56px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      
+      .subtitle-text {
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      
+      .body-text {
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+      
+      .caption-text {
+        font-size: 54px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      
+      /* Scene Specific Styles */
+      
+      /* Scene 1: Pain Point */
+      #scene1 .problem-card {
+        position: absolute;
+        width: 800px;
+        height: 600px;
+        left: 140px;
+        top: 450px;
+      }
+      
+      #scene1 .label-tag {
+        position: absolute;
+        width: 400px;
+        height: 90px;
+        left: 340px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        font-weight: 700;
+        border-radius: 16px;
+      }
+      
+      #scene1 .tag-1 {
+        top: 1120px;
+        background: rgba(239, 68, 68, 0.15);
+        border: 2px solid #ef4444;
+        color: #fca5a5;
+      }
+      
+      #scene1 .tag-2 {
+        top: 1240px;
+        background: rgba(251, 146, 60, 0.15);
+        border: 2px solid #fb923c;
+        color: #fdba74;
+      }
+      
+      #scene1 .tag-3 {
+        top: 1360px;
+        background: rgba(245, 158, 11, 0.15);
+        border: 2px solid #f59e0b;
+        color: #fcd34d;
+      }
+      
+      /* Scene 3: Solution Modules */
+      #scene3 .module-card {
+        position: absolute;
+        width: 800px;
+        height: 160px;
+        left: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+        border: 2px solid;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+      
+      /* Scene 6: CTA */
+      #scene6 .brand-container {
+        position: absolute;
+        width: 900px;
+        height: 180px;
+        left: 90px;
+        top: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+        border: 3px solid #60a5fa;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(59, 130, 246, 0.5),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+      }
+      
+      #scene6 .brand-text {
+        font-size: 92px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      #scene6 .cta-button {
+        position: absolute;
+        width: 800px;
+        height: 150px;
+        left: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 54px;
+        font-weight: 700;
+        border-radius: 20px;
+        border: 3px solid white;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        color: white;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      }
+      
+      .btn-secondary {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="b2b-promo"
+      data-start="0"
+      data-duration="45"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Background voiceover audio -->
+      <audio
+        id="voiceover"
+        src="full_voiceover.m4a"
+        data-start="0"
+        data-duration="45"
+        data-volume="1.0"
+      ></audio>
+      <!-- Scene 1: 痛点 (0-5s) -->
+      <section id="scene1" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <div style="position: absolute; width: 100%; text-align: center; top: 180px;">
+          <h1 class="display-text">外贸独立站困境</h1>
+        </div>
+        
+        <div class="problem-card glass-card glow">
+          <div style="position: absolute; text-align: center; width: 100%; top: 100px;">
+            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" style="display: inline-block;">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="3" y1="9" x2="21" y2="9" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="6" cy="6" r="1" fill="#94a3b8"/>
+              <circle cx="9" cy="6" r="1" fill="#94a3b8"/>
+              <circle cx="12" cy="6" r="1" fill="#94a3b8"/>
+            </svg>
+          </div>
+          <div style="position: absolute; text-align: center; width: 100%; top: 380px;">
+            <span style="font-size: 36px; color: #ef4444; font-weight: 500;">访问量: <span style="font-size: 42px;">个位数</span></span>
+          </div>
+        </div>
+        
+        <div class="label-tag tag-1 glass-card">没流量</div>
+        <div class="label-tag tag-2 glass-card">没排名</div>
+        <div class="label-tag tag-3 glass-card">没询盘</div>
+        
+        <div style="position: absolute; width: 900px; height: 120px; left: 90px; bottom: 120px;
+                    background: rgba(250, 250, 0, 0.1); border: 2px solid #fbbf24; border-radius: 20px;
+                    display: flex; align-items: center; justify-content: center;"
+             class="glass-card">
+          <span class="caption-text" style="color: #fef08a;">有网站，不等于有客户</span>
+        </div>
+      </section>
+
+      <!-- Scene 2: 放大问题 (5-11s) -->
+      <section id="scene2" class="clip" data-start="5" data-duration="6" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <div style="position: absolute; width: 900px; height: 100px; left: 90px; top: 150px;
+                    background: rgba(30,35,50,255); border: 4px solid rgba(120,130,160,255); border-radius: 16px;
+                    display: flex; align-items: center; padding-left: 30px;"
+             class="glass-card">
+          <span style="font-size: 36px; color: #cbd5e1;">搜索: 工业品供应商</span>
+        </div>
+        
+        <div style="position: absolute; width: 920px; height: 220px; left: 80px; top: 320px;
+                    background: rgba(30,35,50,240); border: 2px solid rgba(80,90,110,255); border-radius: 12px; padding: 20px 30px;"
+             class="glass-card">
+          <div style="font-size: 48px; font-weight: 700; color: #8cafd6; margin-bottom: 12px;">竞争对手网站 1</div>
+          <div style="font-size: 36px; color: #94a3b8; margin-bottom: 8px;">产品描述和公司介绍...</div>
+          <div style="font-size: 36px; color: #6ee7b7;">www.competitor-site.com</div>
+        </div>
+        
+        <div style="position: absolute; width: 100%; bottom: 100px; text-align: center;
+                    font-size: 54px; font-weight: 700; color: #fdba74;
+                    background: rgba(10,15,25,200); padding: 40px 0;">
+          找不到你，客户就会选择同行
+        </div>
+      </section>
+
+      <!-- Scene 3: 解决方案 (11-18s) -->
+      <section id="scene3" class="clip" data-start="11" data-duration="7" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <div style="position: absolute; width: 100%; text-align: center; top: 170px;">
+          <h1 style="font-size: 88px; font-weight: 900; background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+                     -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            一站式推广服务
+          </h1>
+        </div>
+        
+        <div class="module-card glass-card glow" style="top: 400px; border-color: #3b82f6; color: #93c5fd;">市场分析</div>
+        <div class="module-card glass-card glow" style="top: 590px; border-color: #60a5fa; color: #bfdbfe;">关键词布局</div>
+        <div class="module-card glass-card glow" style="top: 780px; border-color: #818cf8; color: #c7d2fe;">Google SEO</div>
+        <div class="module-card glass-card glow" style="top: 970px; border-color: #a78bfa; color: #ddd6fe;">广告投放</div>
+        <div class="module-card glass-card glow" style="top: 1160px; border-color: #c084fc; color: #e9d5ff;">询盘转化</div>
+        
+        <div style="position: absolute; width: 100%; bottom: 140px; text-align: center; font-size: 54px; font-weight: 700; color: #6ee7b7;">
+          外贸独立站一站式推广
+        </div>
+      </section>
+
+      <!-- Scene 4: 流程 (18-29s) -->
+      <section id="scene4" class="clip" data-start="18" data-duration="11" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <!-- Step 1 -->
+        <div style="position: absolute; width: 100%; height: 320px; top: 400px;">
+          <div style="position: absolute; width: 160px; height: 160px; left: 50%; transform: translateX(-50%);
+                      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                      font-size: 72px; font-weight: 900; color: white;
+                      background: rgba(59,130,246,0.3); border: 6px solid #3b82f6;"
+               class="glass-card glow">1</div>
+          <div style="position: absolute; width: 100%; top: 180px; text-align: center; font-size: 54px; font-weight: 700; color: white;">
+            搜索曝光
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div style="position: absolute; width: 100%; height: 320px; top: 720px;">
+          <div style="position: absolute; width: 160px; height: 160px; left: 50%; transform: translateX(-50%);
+                      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                      font-size: 72px; font-weight: 900; color: white;
+                      background: rgba(96,165,250,0.3); border: 6px solid #60a5fa;"
+               class="glass-card glow">2</div>
+          <div style="position: absolute; width: 100%; top: 180px; text-align: center; font-size: 54px; font-weight: 700; color: white;">
+            精准访问
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div style="position: absolute; width: 100%; height: 320px; top: 1040px;">
+          <div style="position: absolute; width: 160px; height: 160px; left: 50%; transform: translateX(-50%);
+                      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                      font-size: 72px; font-weight: 900; color: white;
+                      background: rgba(129,140,248,0.3); border: 6px solid #818cf8;"
+               class="glass-card glow">3</div>
+          <div style="position: absolute; width: 100%; top: 180px; text-align: center; font-size: 54px; font-weight: 700; color: white;">
+            建立信任
+          </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div style="position: absolute; width: 100%; height: 320px; top: 1360px;">
+          <div style="position: absolute; width: 160px; height: 160px; left: 50%; transform: translateX(-50%);
+                      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                      font-size: 72px; font-weight: 900; color: white;
+                      background: rgba(167,139,250,0.3); border: 6px solid #a78bfa;"
+               class="glass-card glow">4</div>
+          <div style="position: absolute; width: 100%; top: 180px; text-align: center; font-size: 54px; font-weight: 700; color: white;">
+            获取询盘
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 5: 价值 - Dashboard (29-38s) -->
+      <section id="scene5" class="clip" data-start="29" data-duration="9" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <div style="position: absolute; width: 100%; text-align: center; top: 160px;">
+          <h1 style="font-size: 60px; font-weight: 900; color: white;">数据监控</h1>
+        </div>
+        
+        <!-- Dashboard Cards - NO NUMBERS -->
+        <div style="position: absolute; width: 420px; height: 400px; left: 90px; top: 350px; padding: 30px;
+                    border: 2px solid #6ee7b7; display: flex; flex-direction: column;"
+             class="glass-card glow">
+          <div style="font-size: 44px; font-weight: 700; color: #e2e8f0; margin-bottom: 20px;">访问量</div>
+          <svg style="flex: 1; width: 100%; height: 200px;" viewBox="0 0 360 200">
+            <polyline points="0,180 40,160 80,140 120,100 160,80 200,60 240,50 280,30 320,20 360,10"
+                      fill="none" stroke="#6ee7b7" stroke-width="4"/>
+          </svg>
+        </div>
+        
+        <div style="position: absolute; width: 420px; height: 400px; left: 570px; top: 350px; padding: 30px;
+                    border: 2px solid #60a5fa; display: flex; flex-direction: column;"
+             class="glass-card glow">
+          <div style="font-size: 44px; font-weight: 700; color: #e2e8f0; margin-bottom: 20px;">排名</div>
+          <svg style="flex: 1; width: 100%; height: 200px;" viewBox="0 0 360 200">
+            <polyline points="0,170 40,155 80,130 120,110 160,85 200,70 240,50 280,40 320,25 360,15"
+                      fill="none" stroke="#60a5fa" stroke-width="4"/>
+          </svg>
+        </div>
+        
+        <div style="position: absolute; width: 420px; height: 400px; left: 90px; top: 830px; padding: 30px;
+                    border: 2px solid #fdba74; display: flex; flex-direction: column;"
+             class="glass-card glow">
+          <div style="font-size: 44px; font-weight: 700; color: #e2e8f0; margin-bottom: 20px;">询盘</div>
+          <svg style="flex: 1; width: 100%; height: 200px;" viewBox="0 0 360 200">
+            <polyline points="0,190 40,170 80,145 120,115 160,90 200,65 240,45 280,30 320,20 360,12"
+                      fill="none" stroke="#fdba74" stroke-width="4"/>
+          </svg>
+        </div>
+        
+        <div style="position: absolute; width: 420px; height: 400px; left: 570px; top: 830px; padding: 30px;
+                    border: 2px solid #c084fc; display: flex; flex-direction: column;"
+             class="glass-card glow">
+          <div style="font-size: 44px; font-weight: 700; color: #e2e8f0; margin-bottom: 20px;">转化</div>
+          <svg style="flex: 1; width: 100%; height: 200px;" viewBox="0 0 360 200">
+            <polyline points="0,185 40,165 80,140 120,110 160,85 200,60 240,45 280,32 320,22 360,14"
+                      fill="none" stroke="#c084fc" stroke-width="4"/>
+          </svg>
+        </div>
+        
+        <div style="position: absolute; width: 100%; bottom: 100px; text-align: center; font-size: 50px; font-weight: 700; color: #6ee7b7;
+                    background: rgba(10,15,25,200); padding: 30px 0;">
+          用数据持续优化推广效果
+        </div>
+      </section>
+
+      <!-- Scene 6: CTA (38-45s) -->
+      <section id="scene6" class="clip" data-start="38" data-duration="7" data-track-index="1">
+        <div class="gradient-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="grid-pattern"></div>
+        
+        <div class="brand-container glass-card glow">
+          <h1 class="brand-text">码农老郑工作室</h1>
+        </div>
+        
+        <div style="position: absolute; width: 100%; top: 800px; text-align: center; font-size: 50px; font-weight: 600; color: #e2e8f0; line-height: 1.5;">
+          让独立站真正成为你的<br>
+          <span style="font-size: 58px; font-weight: 700; color: #fbbf24;">海外获客渠道</span>
+        </div>
+        
+        <div class="cta-button btn-primary glow" style="top: 1120px;">免费诊断网站</div>
+        <div class="cta-button btn-secondary glow" style="top: 1320px;">获取推广方案</div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      // Scene 1: Pain point animations
+      tl.from("#scene1 h1", { y: 48, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.from("#scene1 .problem-card", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.5);
+      tl.from("#scene1 .tag-1", { x: -100, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.0);
+      tl.from("#scene1 .tag-2", { x: -100, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.2);
+      tl.from("#scene1 .tag-3", { x: -100, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.4);
+      
+      // Scene 2: Amplify animations
+      tl.from("#scene2 > div:nth-child(4)", { y: -50, opacity: 0, duration: 0.6, ease: "power2.out" }, 5.2);
+      tl.from("#scene2 > div:nth-child(5)", { y: 50, opacity: 0, duration: 0.6, ease: "power2.out" }, 5.5);
+      
+      // Scene 3: Solution modules
+      tl.from("#scene3 h1", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.2)" }, 11.2);
+      const scene3Cards = document.querySelectorAll("#scene3 .module-card");
+      scene3Cards.forEach((card, i) => {
+        tl.from(card, { x: -100, opacity: 0, duration: 0.5, ease: "power2.out" }, 12.0 + i * 0.3);
+      });
+      
+      // Scene 4: Process steps
+      tl.from("#scene4 > div:nth-child(4)", { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 18.5);
+      tl.from("#scene4 > div:nth-child(5)", { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 21.0);
+      tl.from("#scene4 > div:nth-child(6)", { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 23.5);
+      tl.from("#scene4 > div:nth-child(7)", { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 26.0);
+      
+      // Scene 5: Dashboard fade-in
+      tl.from("#scene5 h1", { y: -30, opacity: 0, duration: 0.6, ease: "power2.out" }, 29.2);
+      tl.from("#scene5 > div:nth-child(5)", { scale: 0.8, opacity: 0, duration: 0.6, ease: "power2.out" }, 29.8);
+      tl.from("#scene5 > div:nth-child(6)", { scale: 0.8, opacity: 0, duration: 0.6, ease: "power2.out" }, 30.0);
+      tl.from("#scene5 > div:nth-child(7)", { scale: 0.8, opacity: 0, duration: 0.6, ease: "power2.out" }, 30.2);
+      tl.from("#scene5 > div:nth-child(8)", { scale: 0.8, opacity: 0, duration: 0.6, ease: "power2.out" }, 30.4);
+      
+      // Scene 6: CTA
+      tl.from("#scene6 .brand-container", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.2)" }, 38.3);
+      tl.from("#scene6 > div:nth-child(5)", { y: 30, opacity: 0, duration: 0.6, ease: "power2.out" }, 39.0);
+      tl.from("#scene6 .btn-primary", { scale: 0.9, opacity: 0, duration: 0.5, ease: "back.out(1.2)" }, 39.5);
+      tl.from("#scene6 .btn-secondary", { scale: 0.9, opacity: 0, duration: 0.5, ease: "back.out(1.2)" }, 40.0);
+      
+      window.__timelines["b2b-promo"] = tl;
+    </script>
+  </body>
+</html>
