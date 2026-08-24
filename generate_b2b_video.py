@@ -20,6 +20,9 @@ HEIGHT = 1920
 FPS = 30
 BG_COLOR = (15, 15, 25)  # 深色背景
 
+# CJK字体路径
+CJK_FONT_PATH = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+
 # 完整配音文本（按时间线分段）
 VOICEOVER_SEGMENTS = [
     {
@@ -78,12 +81,12 @@ def generate_voiceover():
 
 
 def create_text_image(text, font_size=60, color=(255, 255, 255), bold=False, max_width=900):
-    """创建文本图像 (返回RGB格式)"""
+    """创建文本图像 (返回RGB格式，使用CJK字体)"""
     img = Image.new('RGB', (WIDTH, HEIGHT), BG_COLOR)
     draw = ImageDraw.Draw(img)
     
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", font_size)
+        font = ImageFont.truetype(CJK_FONT_PATH, font_size)
     except:
         font = ImageFont.load_default()
     
@@ -146,7 +149,7 @@ def create_scene_pain(duration):
         # 访问量计数器 (个位数)
         font_size = 48
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", font_size)
+            font = ImageFont.truetype(CJK_FONT_PATH, font_size)
         except:
             font = ImageFont.load_default()
         
@@ -194,8 +197,8 @@ def create_scene_amplify(duration):
         draw = ImageDraw.Draw(img)
         
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 32)
-            title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
+            font = ImageFont.truetype(CJK_FONT_PATH, 32)
+            title_font = ImageFont.truetype(CJK_FONT_PATH, 40)
         except:
             font = title_font = ImageFont.load_default()
         
@@ -245,12 +248,12 @@ def create_scene_solution(duration):
         draw = ImageDraw.Draw(img)
         
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
+            font = ImageFont.truetype(CJK_FONT_PATH, 44)
         except:
             font = ImageFont.load_default()
         
         # 标题
-        title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 56)
+        title_font = ImageFont.truetype(CJK_FONT_PATH, 56)
         draw.text((WIDTH//2 - 180, 150), "一站式服务", font=title_font, fill=(255, 255, 255))
         
         # 五个模块逐个点亮
@@ -306,7 +309,7 @@ def create_scene_process(duration):
         draw = ImageDraw.Draw(img)
         
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 48)
+            font = ImageFont.truetype(CJK_FONT_PATH, 48)
         except:
             font = ImageFont.load_default()
         
@@ -359,35 +362,35 @@ def create_scene_process(duration):
 
 
 def create_scene_value(duration):
-    """场景5: 价值 (29-38s)"""
+    """场景5: 价值 (29-38s) - 定性仪表盘，无具体数字"""
     clips = []
     
     bg = ColorClip(size=(WIDTH, HEIGHT), color=BG_COLOR, duration=duration)
     clips.append(bg)
     
-    # 数据仪表盘
+    # 数据仪表盘 - 只显示趋势，不显示具体数字
     def make_dashboard_frame(t):
         img = Image.new('RGB', (WIDTH, HEIGHT), BG_COLOR)
         draw = ImageDraw.Draw(img)
         
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 38)
-            small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 32)
+            font = ImageFont.truetype(CJK_FONT_PATH, 38)
+            small_font = ImageFont.truetype(CJK_FONT_PATH, 32)
         except:
             font = small_font = ImageFont.load_default()
         
         # 标题
         draw.text((WIDTH//2 - 150, 120), "数据监控", font=font, fill=(255, 255, 255))
         
-        # 四个数据卡片
+        # 四个数据卡片 - 只显示标签和趋势线
         cards = [
-            ("访问量", "↑ 285%", (100, 200, 150)),
-            ("排名提升", "Top 3", (120, 150, 255)),
-            ("询盘数", "+47", (255, 180, 100)),
-            ("转化率", "8.2%", (200, 100, 255))
+            ("访问量", (100, 200, 150)),
+            ("排名", (120, 150, 255)),
+            ("询盘", (255, 180, 100)),
+            ("转化", (200, 100, 255))
         ]
         
-        for i, (title, value, color) in enumerate(cards):
+        for i, (title, color) in enumerate(cards):
             row = i // 2
             col = i % 2
             x = 100 + col * 480
@@ -396,20 +399,30 @@ def create_scene_value(duration):
             # 卡片背景
             draw.rectangle([x, y, x+400, y+300], fill=(35, 40, 50), outline=color, width=3)
             
-            # 标题
+            # 标题（只有标签，无数字）
             draw.text((x+30, y+30), title, font=small_font, fill=(200, 200, 200))
             
-            # 数值 (动画增长)
+            # 趋势线图（上升趋势，无具体数值）
             progress = min(1.0, t / duration)
-            draw.text((x+50, y+120), value, font=font, fill=color)
-            
-            # 简单图表线
             chart_y = y + 220
+            
+            # 绘制折线图表示上升趋势
+            points = []
             for j in range(10):
                 chart_x = x + 40 + j * 35
-                bar_height = int(50 + 50 * progress * (0.5 + 0.5 * (j / 10)))
-                draw.rectangle([chart_x, chart_y - bar_height, chart_x + 25, chart_y],
-                             fill=color)
+                # 创建上升趋势曲线
+                trend_value = 0.3 + 0.7 * (j / 10) * progress
+                bar_height = int(100 * trend_value)
+                points.append((chart_x + 12, chart_y - bar_height))
+            
+            # 画趋势线
+            if len(points) > 1:
+                for k in range(len(points) - 1):
+                    draw.line([points[k], points[k+1]], fill=color, width=3)
+            
+            # 画趋势点
+            for point in points:
+                draw.ellipse([point[0]-4, point[1]-4, point[0]+4, point[1]+4], fill=color)
         
         return np.array(img)
     
@@ -437,9 +450,9 @@ def create_scene_cta(duration):
         draw = ImageDraw.Draw(img)
         
         try:
-            brand_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 72)
-            caption_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 42)
-            button_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
+            brand_font = ImageFont.truetype(CJK_FONT_PATH, 72)
+            caption_font = ImageFont.truetype(CJK_FONT_PATH, 42)
+            button_font = ImageFont.truetype(CJK_FONT_PATH, 40)
         except:
             brand_font = caption_font = button_font = ImageFont.load_default()
         
